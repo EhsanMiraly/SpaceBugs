@@ -7,6 +7,7 @@ using UnityEngine.UIElements;
 public class MainPage : MonoBehaviour
 {
     PanelRenderer panelRenderer;
+    private int currentVersion = -1;
     Menu menu;
 
 
@@ -37,8 +38,12 @@ public class MainPage : MonoBehaviour
     }
 
 
-    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root)
+    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root, int version)
     {
+        if(currentVersion==version)
+            return;
+        currentVersion=version;
+        
         mainPage_VisualElement = root.Q<VisualElement>("MainPage_VisualElement");
         resume_Button_TemplateContainer = mainPage_VisualElement.Q<VisualElement>("Resume_Button_TemplateContainer");
         levels_Button_TemplateContainer = mainPage_VisualElement.Q<VisualElement>("Levels_Button_TemplateContainer");

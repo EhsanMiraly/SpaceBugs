@@ -19,6 +19,7 @@ public class GameInitializer : MonoBehaviour
 
     private void Start()
     {
+        Application.targetFrameRate = 60;
         InstantiateGameObjects();
     }
 

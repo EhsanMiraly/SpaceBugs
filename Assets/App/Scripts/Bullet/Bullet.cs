@@ -11,9 +11,12 @@ public class Bullet : MonoBehaviour, IObjectInPool
 
 
     private Rigidbody2D rb2D;
-    private float speed = 10f;
+    private float speed = 20f;
     public bool IsEnable { get; set; }
 
+
+    private float lifeSpan = 5f;
+    private float bornTime;
 
     void OnEnable()
     {
@@ -21,6 +24,8 @@ public class Bullet : MonoBehaviour, IObjectInPool
         bulletHitWall_AudioClip = Resources.Load<AudioClip>("Sounds/SoundEffects/BulletHitWall");
 
         rb2D = GetComponent<Rigidbody2D>();
+
+        bornTime = Time.time;
     }
 
     void FixedUpdate()
@@ -28,6 +33,11 @@ public class Bullet : MonoBehaviour, IObjectInPool
         if (IsEnable)
         {
             rb2D.linearVelocity = rb2D.linearVelocity.normalized * speed;
+        }
+
+        if(bornTime+lifeSpan < Time.time)
+        {
+            StopMoving();
         }
     }
 

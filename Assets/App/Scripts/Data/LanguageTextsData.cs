@@ -4,8 +4,8 @@ using UnityEngine.UIElements;
 
 public class LanguageTextsData
 {
-    public static Font font_Farsi = Resources.Load<Font>("Fonts/Farsi/Parastoo-Bold");
-    public static Font font_English = Resources.Load<Font>("Fonts/English/Roboto-Medium");
+    public static Font font_Farsi = Resources.Load<Font>("Fonts/Farsi/Vazirmatn-Black");
+    public static Font font_English = Resources.Load<Font>("Fonts/English/BPreplayBold");
 
     #region LoadingPage
     public static List<string> loading = new List<string> { "Loading...", "در حال لود شدن..." };

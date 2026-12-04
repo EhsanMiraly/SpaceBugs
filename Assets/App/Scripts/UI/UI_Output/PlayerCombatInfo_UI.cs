@@ -6,6 +6,7 @@ using UnityEngine.UIElements;
 public class PlayerCombatInfo_UI : MonoBehaviour
 {
     PanelRenderer panelRenderer;
+    private int currentVersion =-1;
 
 
     VisualElement health_VisualElement;
@@ -42,8 +43,12 @@ public class PlayerCombatInfo_UI : MonoBehaviour
     }
 
 
-    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root)
+    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root, int version)
     {
+        if(currentVersion==version)
+            return;
+        currentVersion=version;
+        
         ScreenSafeArea.RemoveUnSafeAreaFromUI(root);
 
         health_VisualElement = root.Q<VisualElement>("Health_VisualElement");

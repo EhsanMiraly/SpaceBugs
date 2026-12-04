@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 public class InventoryShopPage : MonoBehaviour
 {
     PanelRenderer panelRenderer;
+    private int currentVersion = -1;
     Menu menu;
 
 
@@ -57,8 +58,12 @@ public class InventoryShopPage : MonoBehaviour
     }
 
 
-    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root)
+    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root, int version)
     {
+        if(currentVersion==version)
+            return;
+        currentVersion=version;
+        
         inventoryShopPage_VisualElement = root.Q<VisualElement>("InventoryShopPage_VisualElement");
 
         #region Inventory

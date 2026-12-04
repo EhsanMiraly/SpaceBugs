@@ -13,7 +13,7 @@ public class TapsellAd : MonoBehaviour
 
     private void OnDisable()
     {
-        EventsManager.OnShowAd_Event += RequestAd;
+        EventsManager.OnShowAd_Event -= RequestAd;
     }
 
     //tnmrcibtnseiethrbokrsllljeojogftmrjpeenhlimghrdegkqemnrqopehehjmhgmalk

@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 public class PlayerInputUI_Controller : MonoBehaviour
 {
     PanelRenderer panelRenderer;
+    private int currentVersion = -1;
 
     VisualElement moveLeft_TemplateContainer;
     VisualElement moveRight_TemplateContainer;
@@ -15,15 +16,62 @@ public class PlayerInputUI_Controller : MonoBehaviour
     VisualElement turnRight_TemplateContainer;
 
 
+    private InputActions inputActions;
+    private InputActions.UIActions uiActions;
+
 
     public void OnEnable()
     {
         panelRenderer = GetComponent<PanelRenderer>();
         panelRenderer.RegisterUIReloadCallback(OnUIReloadCallback);
+
+        inputActions = new InputActions();
+        uiActions = inputActions.UI;
+        uiActions.Enable();
+
+        uiActions.GoLeft.performed += (ctx => 
+        {
+            EventsManager.InvokeOnMove(this, new PlayerMoveInput_EventArgs(-1));
+            shoot_TemplateContainer.SetEnabled(false);
+            SetTurnState(false);
+        });
+        uiActions.GoLeft.canceled += (ctx => 
+        {
+            SetShootStateTrue();
+        });
+
+        uiActions.GoRight.performed += (ctx => 
+        {
+            EventsManager.InvokeOnMove(this, new PlayerMoveInput_EventArgs(1));
+            shoot_TemplateContainer.SetEnabled(false);
+            SetTurnState(false);
+        });
+        uiActions.GoRight.canceled += (ctx => 
+        {
+            SetShootStateTrue();
+        });
+
+        uiActions.TurnLeft.performed += (ctx => 
+        {
+            EventsManager.InvokeOnRotate(this, new PlayerRotateInput_EventArgs(PlayerData.Left));
+        });
+        uiActions.TurnRight.performed += (ctx => 
+        {
+            EventsManager.InvokeOnRotate(this, new PlayerRotateInput_EventArgs(PlayerData.Right));
+        });
+
+        uiActions.Shoot.performed += (ctx => 
+        {
+            EventsManager.InvokeOnTryedFire();
+        });
+        
     }
 
     private void OnDisable()
     {
+        uiActions.Disable();
+
+
         RemoveFunctionality();
 
         DisconnctEvents();
@@ -31,28 +79,33 @@ public class PlayerInputUI_Controller : MonoBehaviour
         panelRenderer.UnregisterUIReloadCallback(OnUIReloadCallback);
     }
 
-    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root)
+    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root, int version)
     {
+        if(currentVersion==version)
+            return;
+        currentVersion=version;
+        
         ScreenSafeArea.RemoveUnSafeAreaFromUI(root);
 
         moveLeft_TemplateContainer = root.Q<VisualElement>("MoveLeft_TemplateContainer");
-        UI_Utilities.FixPlayerInputUIElementSize(moveLeft_TemplateContainer);
+        //UI_Utilities.FixPlayerInputUIElementSize(moveLeft_TemplateContainer);
 
         moveRight_TemplateContainer = root.Q<VisualElement>("MoveRight_TemplateContainer");
-        UI_Utilities.FixPlayerInputUIElementSize(moveRight_TemplateContainer);
+        //UI_Utilities.FixPlayerInputUIElementSize(moveRight_TemplateContainer);
 
         shoot_TemplateContainer = root.Q<VisualElement>("Shoot_TemplateContainer");
-        UI_Utilities.FixPlayerInputUIElementSize(shoot_TemplateContainer);
+        //UI_Utilities.FixPlayerInputUIElementSize(shoot_TemplateContainer);
 
         turnLeft_TemplateContainer = root.Q<VisualElement>("TurnLeft_TemplateContainer");
-        UI_Utilities.FixPlayerInputUIElementSize(turnLeft_TemplateContainer);
+        //UI_Utilities.FixPlayerInputUIElementSize(turnLeft_TemplateContainer);
 
         turnRight_TemplateContainer = root.Q<VisualElement>("TurnRight_TemplateContainer");
-        UI_Utilities.FixPlayerInputUIElementSize(turnRight_TemplateContainer);
+        //UI_Utilities.FixPlayerInputUIElementSize(turnRight_TemplateContainer);
 
 
         AddFunctionality();
         ConnctEvents();
+
     }
 
 

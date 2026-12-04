@@ -5,6 +5,7 @@ using UnityEngine.UIElements;
 public class SettingsPage : MonoBehaviour
 {
     PanelRenderer panelRenderer;
+    private int currentVersion = -1;
     Menu menu;
 
 
@@ -73,8 +74,12 @@ public class SettingsPage : MonoBehaviour
         panelRenderer.UnregisterUIReloadCallback(OnUIReloadCallback);
     }
 
-    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root)
+    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root, int version)
     {
+        if(currentVersion==version)
+            return;
+        currentVersion=version;
+        
         settingsPage_VisualElement = root.Q<VisualElement>("SettingsPage_VisualElement");
         back_TemplateContainer = settingsPage_VisualElement.Q<VisualElement>("Back_TemplateContainer");
         UI_Utilities.FixBackButtonSize(back_TemplateContainer);

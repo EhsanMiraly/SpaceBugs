@@ -5,6 +5,8 @@ using UnityEngine.UIElements;
 public class LevelsPage : MonoBehaviour
 {
     PanelRenderer panelRenderer;
+    private int currentVersion = -1;
+
     Menu menu;
 
 
@@ -38,8 +40,12 @@ public class LevelsPage : MonoBehaviour
     }
 
 
-    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root)
+    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root, int version)
     {
+        if(currentVersion==version)
+            return;
+        currentVersion=version;
+        
         levelsPage_VisualElement = root.Q<VisualElement>("LevelsPage_VisualElement");
         back_TemplateContainer = levelsPage_VisualElement.Q<VisualElement>("Back_TemplateContainer");
         UI_Utilities.FixBackButtonSize(back_TemplateContainer);
@@ -190,7 +196,7 @@ public class LevelsPage : MonoBehaviour
             reward_Label.style.fontSize =
                 LanguageTextsData.fontSize_CategorySmall[SettingsData.currentFontSizeIndex];
             currencyAmount_Label.style.fontSize =
-                LanguageTextsData.fontSize_CategorySmall[SettingsData.currentFontSizeIndex];
+                LanguageTextsData.fontSize_CategoryAverage[SettingsData.currentFontSizeIndex];
         }
     }
 

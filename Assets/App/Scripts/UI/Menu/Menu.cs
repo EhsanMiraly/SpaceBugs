@@ -7,6 +7,7 @@ using UnityEngine.UIElements;
 public class Menu : MonoBehaviour
 {
     PanelRenderer panelRenderer;
+    private int currentVersion = -1;
 
 
     #region Pages
@@ -31,8 +32,12 @@ public class Menu : MonoBehaviour
     }
 
 
-    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root)
+    private void OnUIReloadCallback(PanelRenderer panelRenderer, VisualElement root, int version)
     {
+        if(currentVersion==version)
+            return;
+        currentVersion=version;
+        
         ScreenSafeArea.RemoveUnSafeAreaFromUI(root);
 
         menu_VisualElement_TemplateContainer = root.Q<VisualElement>("Menu_VisualElement_TemplateContainer");

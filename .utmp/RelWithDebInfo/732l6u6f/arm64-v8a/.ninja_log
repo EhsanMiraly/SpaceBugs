@@ -1,0 +1,12 @@
+# ninja log v5
+91	578	8180518878968439	FramePacing/CMakeFiles/swappywrapper.dir/UnitySwappyWrapper.cpp.o	a5a7bf39d41937d2
+579	839	8180518881271615	D:/UnityAndroidWeb/SpaceBugs/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/732l6u6f/obj/arm64-v8a/libswappywrapper.so	5c6802ce0ea1ee0d
+41	8682	8180518959916775	GameActivity/CMakeFiles/game.dir/UGAInputKeyEvent.cpp.o	25bad5e8922a671a
+54	8738	8180518960398882	GameActivity/CMakeFiles/game.dir/UGAEntry.cpp.o	829937be2cc8dc6
+21	8755	8180518960651097	GameActivity/CMakeFiles/game.dir/UGAConfiguration.cpp.o	379ef048018b17ea
+70	8788	8180518960973876	GameActivity/CMakeFiles/game.dir/UGAInputMotionEvent.cpp.o	10f43cd58a964c77
+1	8846	8180518961548845	GameActivity/CMakeFiles/game.dir/UGADebug.cpp.o	361890037019d9e4
+31	9279	8180518965795477	GameActivity/CMakeFiles/game.dir/UGAInput.cpp.o	6ebbb51f9ab47cf9
+12	9368	8180518966802881	GameActivity/CMakeFiles/game.dir/UGAApplication.cpp.o	e7e632b341455cff
+81	9436	8180518967396114	GameActivity/CMakeFiles/game.dir/UGASoftKeyboard.cpp.o	5b53f993db71d5aa
+9437	9598	8180518969073367	D:/UnityAndroidWeb/SpaceBugs/Library/Bee/Android/Prj/IL2CPP/Gradle/unityLibrary/build/intermediates/cxx/RelWithDebInfo/732l6u6f/obj/arm64-v8a/libgame.so	56f10004da867db0
